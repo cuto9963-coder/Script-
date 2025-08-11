@@ -1,0 +1,26 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local isRunning = false
+
+function toggleSpeed()
+    if not isRunning then
+        humanoid.WalkSpeed = 100 -- increase speed to 100
+        isRunning = true
+        print("Speed increased to 100")
+    else
+        humanoid.WalkSpeed = 16 -- reset to default speed
+        isRunning = false
+        print("Speed reset to normal")
+    end
+end
+
+local UserInputService = game:GetService("UserInputService")
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    if input.KeyCode == Enum.KeyCode.E then
+        toggleSpeed()
+    end
+end)
